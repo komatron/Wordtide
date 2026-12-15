@@ -1,0 +1,134 @@
+name: Wordtide native beta
+on:
+  push:
+    branches: [wordtide-native-beta]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile:
+    name: Build ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: android
+            runner: ubuntu-latest
+          - platform: ios
+            runner: macos-26
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    env:
+      PLATFORM: ${{ matrix.platform }}
+      APP_ID: games.wordtide.challenge
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - if: matrix.platform == 'android'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Prepare bundled game and platform plugins
+        run: |
+          mkdir native && cd native
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8 @capacitor/ios@8 @capacitor/app@8 @capacitor/haptics@8 @capacitor/share@8 esbuild@0.25 sharp@0.34
+          mkdir www
+          cat > bridge.js <<'JS'
+          import {Capacitor,CapacitorHttp} from '@capacitor/core'
+          import {Haptics,ImpactStyle} from '@capacitor/haptics'
+          import {Share} from '@capacitor/share'
+          import {App} from '@capacitor/app'
+          const origin='https://wordtide-production.up.railway.app'
+          let session=''
+          if(Capacitor.isNativePlatform()){
+            window.WordtideNative={origin,async request(route,data){
+              if(!/^[a-z]+$/.test(route))throw Error('Unknown request')
+              const headers={'Content-Type':'application/json','X-Wordtide-App':'mobile'}
+              if(session)headers.Authorization='Bearer '+session
+              const r=await CapacitorHttp.post({url:origin+'/api/'+route,headers,data:data||{},connectTimeout:8000,readTimeout:10000,disableRedirects:true})
+              let v=typeof r.data==='string'?JSON.parse(r.data):r.data
+              if(r.status!==200)throw Error(v.error||'Connection failed')
+              if(['register','login','recover','rotate'].includes(route)&&!v.session)throw Error('Mobile session unavailable')
+              if(typeof v.session==='string'){session=v.session;delete v.session}
+              return v
+            },pulse(){Haptics.impact({style:ImpactStyle.Light}).catch(()=>{})},async share(text,url){try{await Share.share({title:'Wordtide',text,...(url?{url}:{})})}catch{}}}
+            App.addListener('backButton',()=>{const d=document.querySelector('dialog[open]');if(d)d.close();else App.minimizeApp()})
+          }
+          JS
+          npx esbuild bridge.js --bundle --outfile=www/bridge.js
+          cat > prepare.cjs <<'JS'
+          const fs=require('fs')
+          const html=fs.readFileSync('../index.html','utf8').replace(/<link rel="manifest".*?<meta name="apple-mobile-web-app-capable" content="yes">/,'').replace('<script>','<script src="bridge.js"></script><script>')
+          if(!html.includes('WordtideNative')||!html.includes('stageLevel'))throw Error('Expected Voyage client')
+          fs.writeFileSync('www/index.html',html)
+          fs.writeFileSync('capacitor.config.json',JSON.stringify({appId:process.env.APP_ID,appName:'Wordtide',webDir:'www',backgroundColor:'#101d38',ios:{contentInset:'never'},android:{allowMixedContent:false}}))
+          JS
+          node prepare.cjs
+          npx cap add "$PLATFORM"
+          npx cap sync "$PLATFORM"
+          cat > branding.cjs <<'JS'
+          const fs=require('fs'),sharp=require('sharp')
+          async function main(){
+            const platform=process.env.PLATFORM
+            if(platform==='android'){
+              const m='android/app/src/main/AndroidManifest.xml'
+              let xml=fs.readFileSync(m,'utf8').replace('android:allowBackup="true"','android:allowBackup="false"')
+              if(!xml.includes('android.permission.VIBRATE'))xml=xml.replace('</manifest>','<uses-permission android:name="android.permission.VIBRATE" /></manifest>')
+              fs.writeFileSync(m,xml)
+            }
+            for(const f of fs.readdirSync(platform,{recursive:true})){
+              if(!f.endsWith('.png')||!/(AppIcon.appiconset|Splash.imageset|mipmap-|drawable.*splash)/.test(f))continue
+              const path=platform+'/'+f
+              const {width,height}=await sharp(path).metadata()
+              const pad=/splash/i.test(f)?0.28:f.includes('foreground')?0.72:1
+              const w=Math.round(Math.min(width,height)*pad)
+              const icon=await sharp('../512.png').resize(w,w).removeAlpha().png().toBuffer()
+              await sharp({create:{width,height,channels:3,background:'#101d38'}}).composite([{input:icon,gravity:'centre'}]).removeAlpha().png().toFile(path)
+            }
+          }
+          main().catch(e=>{console.error(e);process.exit(1)})
+          JS
+          node branding.cjs
+      - name: Compile Android release bundle and test APK
+        if: matrix.platform == 'android'
+        run: |
+          cd native/android
+          chmod +x gradlew
+          ./gradlew --no-daemon bundleRelease assembleDebug
+          cp app/build/outputs/bundle/release/app-release.aab ../../Wordtide-unsigned.aab
+          cp app/build/outputs/apk/debug/app-debug.apk ../../Wordtide-debug.apk
+          cd ../..
+          unzip -tq Wordtide-unsigned.aab
+          unzip -l Wordtide-unsigned.aab | grep 'assets/public/index.html'
+          unzip -l Wordtide-debug.apk | grep 'assets/public/bridge.js'
+          sha256sum Wordtide-* > SHA256SUMS
+      - name: Archive physical iPhone release
+        if: matrix.platform == 'ios'
+        run: |
+          xcodebuild -version
+          xcodebuild -project native/ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath "$PWD/Wordtide.xcarchive" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO archive > xcode.log 2>&1 || { tail -100 xcode.log; exit 1; }
+          tail -6 xcode.log
+          APP=Wordtide.xcarchive/Products/Applications/App.app
+          test -s "$APP/public/index.html"
+          test -s "$APP/public/bridge.js"
+          plutil -extract CFBundleIdentifier raw "$APP/Info.plist"
+          file "$APP/App"
+          ditto -c -k --keepParent Wordtide.xcarchive Wordtide-unsigned.xcarchive.zip
+          shasum -a 256 Wordtide-unsigned.xcarchive.zip > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Wordtide-${{ matrix.platform }}-build
+          retention-days: 14
+          if-no-files-found: error
+          path: |
+            Wordtide-unsigned.xcarchive.zip
+            Wordtide-unsigned.aab
+            Wordtide-debug.apk
+            SHA256SUMS
+            native/package-lock.json
