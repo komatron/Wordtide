@@ -1,36 +1,29 @@
-# Wordtide Challenge • pre-launch build
+# Wordtide • Railway beta server
 
-## Start here
-
-Extract the entire archive. The server and the game run together. Use Node.js 24. From this folder:
+## Deployment
+Extract this archive and put its contents at the root of the Railway-linked repository. Keep the existing server backed up. Run the checks with Node.js 24 first. No npm installation is needed.
 
     node test.mjs
+    node migration-test.mjs
     node server.mjs
 
-Visit http://127.0.0.1:3000/ on that computer. Tests use temporary memory-only data. The local server writes to wordtide.db. No npm packages are needed. Opening index.html directly gives practice only.
+The first two commands use isolated test data. The last serves the game at http://127.0.0.1:3000 using a local wordtide.db unless DB_PATH is set.
 
-## Host on Railway
+For a separate beta, set up a fresh Railway service and dedicated volume. For an upgrade retain the existing single replica, /data volume, DB_PATH=/data/wordtide.db and public HTTPS URL. Stop writes and verify a recoverable backup before touching player data. Tables for recovery, hidden users, reports and suspensions are added on startup. Old usernames, credentials and rankings remain in place. Earlier users can issue a recovery key under Manage account. A rollback to older server code will not enforce new moderation rules. Keep a matching copy of the previous code and database.
 
-1. Put the extracted files at the top level of a private GitHub repository. Keep Dockerfile alongside server.mjs and index.html. Never commit a database or a player code.
-2. Create a Railway project from that repository. Run the supplied Dockerfile with one instance and attach a persistent volume at /data before accepting scores.
-3. The container binds to 0.0.0.0 and uses PORT (default 3000). Its DB_PATH is /data/wordtide.db. Ensure the volume is writable by the node user. On Railway, if the root-owned volume rejects writes, Railway documents RAILWAY_RUN_UID=0 for this case. Prefer a volume writable by the restricted user where possible.
-4. Use an HTTPS domain at the site root. The container sets COOKIE_SECURE=1. Running Docker only on HTTP during development may require COOKIE_SECURE=0 for local testing. Never use that setting on the public site.
-5. Configure a trusted reverse proxy to set the client address. Enable TRUST_PROXY=1 only when that proxy supplies the actual client address as the last X-Forwarded-For value and the service cannot be reached directly. Otherwise the server applies shared IP rate limits to the proxy address. Add edge limits before opening registration broadly.
-6. Back up /data and verify restoration. The SQLite database and its WAL belong together. For a simple consistent backup stop the service and copy the entire volume. Keep a single writer. This version uses new account and game tables. Previous anonymous scores do not count as verified scores.
+Keep the Dockerfile at the repository root. The image listens on 0.0.0.0 with PORT defaulting to 3000. The container user must be able to write the mounted volume. The image sets COOKIE_SECURE=1 for HTTPS. Provision an appropriate writable volume. Set TRUST_PROXY=1 only if your trusted proxy supplies a reliable client address in the last X-Forwarded-For entry and direct untrusted access is prevented. Otherwise users may share the proxy's rate limits. Configure appropriate edge limits for your audience.
 
-## Playing
+## Operator tasks before external use
+The included privacy, terms and support content is draft copy. Add the publisher name, contact method, actual hosting and retention details, age policy and any other applicable disclosures. Edit both the standalone pages and the pages object in index.html, then copy that file into the mobile project as game.html before building. Change the service worker cache version after static edits. Confirm the public pages at /privacy, /terms, /support and /delete. The last page links to the account controls. Test with a disposable account. No email reset or support desk is connected.
 
-Select My profile to register with a public username and optional country. Country is self-selected, fixed and visible on the leaderboard when supplied. Save the private code in a password manager. It is displayed only at registration. Use it to sign in elsewhere. There is no email recovery. Sessions expire after 30 days. Signing out ends that device's session.
+Use the Railway service shell with the existing DB_PATH. Review reports regularly. These commands operate on real accounts when run on a live service. Suspend only after reviewing the report.
 
-Opening the online game while signed in awards 1 pearl on the first UTC day, then 2 through 7 per consecutive day, capped at 7 daily. Themes unlock at 1, 6 and 21 lifetime pearls. Select a theme in My profile → Pearl rewards. Ranked results, streaks, badges and pearls belong to the account. Practice times and selected theme stay on the device.
+    node admin.mjs reports
+    node admin.mjs suspend USERNAME
+    node admin.mjs restore USERNAME
+    node admin.mjs resolve USERNAME
 
-Daily gives everyone the same board until 00:00 UTC. Trace five letters per word. One attempt per account per day, even after signing out. Successful moves save on the server. Time continues during breaks and includes network latency. Each elapsed second rounded up costs 5 points from 10,000, minimum 1. Highest summed score from Monday through Sunday UTC wins the weekly tournament. Ties share rank. World displays the top 50 plus your own position. Select a country to recalculate positions within it. Last week shows final standings.
+Suspension ends sessions and removes the player from rankings. Restore before handling a suspended player's verified account deletion. The basic name filter and rate limits are not comprehensive anti-abuse protection. Verify provider logs, backup retention, operator access and incident procedures before opening registration broadly.
 
-Share opens the device share sheet or a copyable result. Daily links expire at the UTC reset. Practice links open the same layout. Results contain no sign-in code. The app caches practice files only. Online features need a connection.
-
-## Before inviting the public
-
-- Test on real iPhone Safari and Android Chrome under HTTPS. Install from the browser, reopen in standalone mode, then test practice in airplane mode. On iPhone, save the code before installing in case you need to sign in again.
-- Register two different accounts, resume a partially played puzzle on another device, check country filters, test sharing and verify scores survive redeployment.
-- Establish a privacy notice, account recovery/deletion support, name moderation and database retention policy for the intended audience. The database includes usernames, regions, hashed credentials, sessions, activity dates, game times and results. In-memory rate limits use network addresses.
-- Ranked paths, duplicate moves, timing and points are checked on the server. Controls discourage casual cheating. They cannot prevent all automation, account farming, collusion or inaccurate country choices. This build is intended for casual play without prizes.
+## Test the release
+Check Daily and World on two phones. Test sign-in after recovery, old session rejection, report handling and account deletion. Check your first score again after a restart. Practice is stored on the device and can be cleared separately. Signed mobile builds need the matching HTTPS origin and this server version. Never distribute the database or include credentials in a release ZIP.

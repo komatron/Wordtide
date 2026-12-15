@@ -53,8 +53,36 @@ let cookie=response.headers.get('set-cookie')
 assert(cookie.includes('HttpOnly'))
 assert.equal((await (await post('me',{},cookie.split(';')[0])).json()).profile.name,'Wave123')
 assert.equal((await post('start',{})).status,400)
-console.log('HTTP routes passed')
+
+for(let url of ['/privacy','/terms','/support','/delete'])assert.equal((await fetch(base+url)).status,200)
+let mobile=(route,b={},auth='')=>fetch(base+'/api/'+route,{method:'POST',headers:{'content-type':'application/json','x-wordtide-app':'mobile',authorization:'Bearer '+auth},body:JSON.stringify(b)}).then(x=>x.json())
+let acc=await mobile('register',{name:'MobileTest',region:'US'})
+assert(acc.session);assert.equal((await mobile('me',{},acc.session)).profile.name,'MobileTest')
+assert((await mobile('delete',{name:'MobileTest'},acc.session)).deleted)
+console.log('Web and mobile HTTP routes passed')
 }finally{server.close()}
+
+const fresh=call('register',{name:'CheckUser',region:'US'},'',t+14*D)
+const later=(route,b={},tok=fresh.cookie)=>call(route,b,tok,t+14*D)
+assert.throws(()=>later('register',{name:'Admin',region:''}))
+assert.equal(later('moderate',{name:'Player_B',action:'Report',reason:'Abusive name'}).ok,true)
+assert.equal(db.prepare('SELECT COUNT(*) n FROM reports').get().n,1)
+assert.equal(later('moderate',{name:'Player_B',action:'Unhide'}).ok,true)
+assert.throws(()=>later('recover',{code:'wrong'}))
+const rec=later('recover',{code:fresh.backup})
+assert(!later('me').profile)
+assert.throws(()=>later('login',{code:fresh.code}))
+assert.throws(()=>later('recover',{code:fresh.backup}))
+const keys=later('rotate',{},rec.cookie)
+assert(!later('me',{},rec.cookie).profile)
+assert.equal(later('me',{},keys.cookie).profile.name,'CheckUser')
+later('start',{},keys.cookie)
+assert.throws(()=>later('delete',{name:'wrong'},keys.cookie))
+assert(later('delete',{name:'CheckUser'},keys.cookie).deleted)
+assert.throws(()=>later('login',{code:keys.code}))
+assert.throws(()=>later('recover',{code:keys.backup}))
+assert.equal(db.prepare('SELECT COUNT(*) n FROM reports').get().n,0)
+console.log('Recovery, revocation, reporting, filters and deletion passed')
 const els={}
 function el(){return {style:{setProperty(){}},classList:{toggle(){},add(){}},firstChild:{},get textContent(){return this.firstChild.textContent},set textContent(t){this.firstChild.textContent=t},animate(){},querySelectorAll(){return Array.from({length:(this.innerHTML.match(/class="tile"/g)||[]).length},el)},showModal(){},close(){},append(){}}}
 global.document={body:{dataset:{}},addEventListener(){},getElementById:id=>els[id]??=el(),createElement:el};global.window={addEventListener(){}};global.localStorage={};global.location={protocol:'file:'}
@@ -77,7 +105,26 @@ offline()
 assert.equal(mode,'local')
 state.paths.forEach(a=>a.forEach(pick))
 assert(complete())
+
 console.log('192 practice rounds plus daily passed')
+let variants=new Set()
+for(let i=0;i<6048;i++){
+let h=makeBoard(0,i+10000000)
+assert.equal(new Set(h.words).size,5,h.name);assert(h.words.every(w=>w.length===5),h.name)
+assert.equal(new Set(h.paths.flat()).size,25)
+assert(h.paths.every(a=>a.every((v,j)=>!j||near(v,a[j-1]))))
+variants.add(h.name+'-'+h.words.join(':'))
+}
+assert.equal(variants.size,6048)
+for(let i=1;i<=60;i++){
+data.stage=i;load('voyage',true)
+assert.equal(n,i<=12?4:i<=42?5:6)
+assert.equal(p.words.join('').length,n*n,p.name)
+for(let a of state.paths)a.forEach(pick)
+assert(complete(),p.name)
+assert.equal(data.stars[i],3)
+}
+console.log('6048 themed combinations and all 60 stages passed')
 `)
 
 await eval('(async()=>{'+s+`

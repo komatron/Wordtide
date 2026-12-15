@@ -9,9 +9,12 @@ nav button{padding:10px 0;font-size:13px;width:25%}.row{display:grid;grid-templa
 aside{display:flex;justify-content:space-around;gap:6px;margin:10px auto 0;max-width:397px;padding-bottom:env(safe-area-inset-bottom)}aside button{color:#a9cbe0;min-height:40px;font-size:13px;padding:5px 8px}#profile{color:#74e3cd;max-width:49%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
 dialog{padding:22px;overscroll-behavior:contain}dialog p{margin:10px 0}input,select,textarea{border:1px solid #476584;border-radius:12px;width:100%;padding:12px;background:#102340;color:#fff;font:500 16px system-ui;user-select:text}label{display:block;text-align:left;color:#b7cfe9;font-size:13px;margin:12px 0 5px}textarea{height:95px;resize:none}dialog button{min-height:42px;padding:9px}dialog button.plain{background:#314969;color:white}dialog .split{display:flex;gap:5px}dialog .split button{margin:0;font-size:12px;background:#102340;color:white}dialog .split .chosen{background:#73e4cc;color:#132541}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:14px 0}.grid div{padding:8px 2px;background:#112643;border-radius:12px;font-size:11px;color:#abbed9}.grid b{display:block;font-size:17px;color:#fff6da}.badge{display:flex;align-items:center;text-align:left;gap:12px;padding:8px 2px;color:#d8e4f3;font-size:13px}.badge b{color:#ffda85;font-size:20px}.locked{opacity:.65}.sub{font-size:12px;color:#b4c9db}.warning{color:#ffcf91;font-size:13px}td{overflow-wrap:anywhere}tbody{font-variant-numeric:tabular-nums}body[data-skin="Lagoon"]{background:#083c48}body[data-skin="Aurora"]{background:#37274e}body[data-skin="Lagoon"] .tile:not(.used,.sel){background:#d4fff0}body[data-skin="Aurora"] .tile:not(.used,.sel){background:#f5e4ff}body[data-skin="Sunset"]{background:#502540}body[data-skin="Sunset"] .tile:not(.used,.sel){background:#ffe2c9}
 @media(max-height:760px){aside{margin-top:3px}footer button{height:36px}#board{width:min(89vw,44svh)}}@media(max-width:360px){strong{font-size:23px}strong svg{width:29px}dialog{padding:16px}.slot.done{font-size:10px}}@media(display-mode:standalone){#install{display:none}}
+nav button{width:20%}nav .on{box-shadow:0 0 14px #5ee7b738}section{isolation:isolate}section:after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,transparent 30%,#ffe7ac33,transparent 66%);animation:sun 12s ease-in-out infinite;pointer-events:none}section svg{left:0}#theme{font-size:clamp(20px,3svh,27px)}#board{grid-auto-rows:1fr}.tile{background-image:linear-gradient(155deg,#ffffff25,transparent 64%);text-shadow:0 1px 0 #ffffff4d}.tile.sel{box-shadow:0 0 12px #ffd56d99,inset 0 -4px #eaab4a}.tile.used{animation:settle .32s ease-out}body{background-image:radial-gradient(ellipse at 50% 10%,#23547766,transparent 68%)}#board i{position:absolute;pointer-events:none;z-index:4;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:#ffcf76;animation:sparks .72s ease-out forwards}#board i:nth-child(even){background:#73e4cc}.chart{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:14px 0}.chart span{padding:5px 0;background:#102340;border-radius:9px;font-size:12px}.chart .won{color:#123544;background:#73e4cc}.chart .next{background:#ffda85;color:#192d49}a{color:#9ef4df}dialog{user-select:text}#intro{position:fixed;inset:0;background:#101d38;display:grid;place-content:center;z-index:5;pointer-events:none;animation:fadeOut 1.25s forwards}#intro strong{font-size:46px}#intro svg{width:60px;animation:rise .9s ease-out}
+@keyframes fadeOut{0%,55%{opacity:1}100%{opacity:0;visibility:hidden}}@keyframes rise{from{transform:translateY(20px) rotate(-12deg);opacity:.1}}@keyframes settle{from{filter:brightness(1.2)}}@keyframes sparks{to{transform:translate(var(--x),var(--y));opacity:0}}@keyframes sun{0%,100%{transform:translateX(-100%)}50%{transform:translateX(100%)}}
+@media(max-width:370px){nav button{font-size:12px}}@media(prefers-reduced-motion:reduce){*,*:after{animation:none!important;transition:none!important}#intro{display:none}}@media(display-mode:standalone){#install{display:block}}
 </style><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/192.png"><meta name="apple-mobile-web-app-capable" content="yes"></head><body><main>
 <header><strong><svg viewBox="0 0 40 32"><path fill="#73e4cc" d="M0 23C12 26 14 -4 32 4Q40 8 39 17C35 10 27 10 24 18S12 34 0 23"/><path fill="#ffcf76" d="M16 31Q23 29 28 20T40 21Q35 19 31 26T16 31"/><circle cx="8" cy="9" r="5" fill="#ffcf76"/></svg>Wordtide</strong><span id="clock"></span><div><button id="sound" aria-label="Sound"></button> <button id="help" aria-label="How to play">?</button></div></header>
-<nav><button id="daily">Daily</button><button id="hard">Hard</button><button id="expert">Expert</button><button id="ranks">🏆 World</button></nav>
+<nav><button id="voyage">Voyage</button><button id="daily">Daily</button><button id="hard">Hard</button><button id="expert">Expert</button><button id="ranks">World</button></nav>
 <section><svg viewBox="0 0 440 150" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#413b79"/><stop offset=".56" stop-color="#f38183"/><stop offset="1" stop-color="#ffda86"/></linearGradient><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#b16d97"/><stop offset="1" stop-color="#344679"/></linearGradient></defs>
 <path fill="url(#sky)" d="M0 0H440V114H0Z"/><circle cx="220" cy="113" r="37" fill="#ffe198" opacity=".22"/><circle cx="220" cy="113" r="28" fill="#fff1b5"/>
 <path fill="#ffc49a" opacity=".68" d="M0 62H103L69 59Q51 45 26 55L0 52M440 72H292L337 68Q352 59 365 64Q389 51 420 63L440 61"/>
@@ -25,7 +28,7 @@ dialog{padding:22px;overscroll-behavior:contain}dialog p{margin:10px 0}input,sel
 <path stroke="#ffbb9f" stroke-linecap="round" d="M139 124h17m-38 6h11m129 -8h23m-8 11h25m-122 5h21m32 3h18"/></svg>
 <small id="label"></small><h1 id="theme"></h1></section>
 <div class="row" id="slots"></div><div class="msg" id="msg" role="status"></div><div id="board"></div>
-<footer><button id="hint"><svg viewBox="0 0 24 24"><path d="M9 18Q9 15 7 13A7 7 0 1 1 17 13Q15 15 15 18ZM10 22H14"/></svg>Hint</button><span id="score"></span><button id="rotate"><svg viewBox="0 0 24 24"><path d="M21 10A9 9 0 1 0 19 18M21 4V10H15"/></svg>Rotate</button></footer><aside><button id="profile">My profile</button><button id="install">Install</button><button id="share">Share</button></aside></main><dialog id="modal"></dialog>
+<footer><button id="hint"><svg viewBox="0 0 24 24"><path d="M9 18Q9 15 7 13A7 7 0 1 1 17 13Q15 15 15 18ZM10 22H14"/></svg>Hint</button><span id="score"></span><button id="rotate"><svg viewBox="0 0 24 24"><path d="M21 10A9 9 0 1 0 19 18M21 4V10H15"/></svg>Rotate</button></footer><aside><button id="profile">My profile</button><button id="install">More</button><button id="share">Share</button></aside></main><dialog id="modal"></dialog>
 <script>
 const packs=[
 `At the beach:shore waves shell sunny coast
@@ -76,9 +79,52 @@ Cryptic clues:riddle puzzle answer reason cipher clever
 Colour wheel:yellow orange purple violet indigo silver
 In the kitchen:carrot garlic pepper tomato celery potato
 Weather report:clouds storms shower thunder sunny breeze`].map(s=>s.trim().split('\n').map(row=>{let [name,w]=row.split(':');return {name,words:w.toUpperCase().split(' ')}}))
+
+function parsePack(text){return text.split('\n').map(row=>{let [name,line]=row.split(':');return {name,words:line.toUpperCase().split(' ')}})}
+packs.push(parsePack(`Low tide:sand wave surf tide
+Warm up:camp fire tent hike
+Orchard:pear lime plum kiwi
+After dusk:moon star dark dusk
+Trailhead:path boot peak rock
+On deck:sail ship mast crew
+Snow day:snow sled cold coat
+Forest:pine tree moss fern
+Reef:fish crab kelp reef
+In bloom:rose seed soil weed
+Storm:rain wind hail mist
+Lakeside:boat duck reed swan`))
+const banks=parsePack(`Harbour:boats ropes masts shore ships winds sails docks buoys stern
+Fruit stand:apple melon peach grape mango guava lemon berry prune pears
+At the café:bread cream toast latte sugar cakes mocha beans plate spoon
+After dark:night stars lunar comet orbit space venus earth pluto moons
+Outdoors:trail rocks trees weeds ferns grass ponds river woods shade
+Ocean life:whale shark squid coral skate seals crabs trout clams prawn
+House party:dance music decor chips games songs party crowd pizza punch
+Bookshop:novel books print pages story genre prose words cover shelf
+Stadium:teams field match coach score games crowd track goals seats
+Rainy day:cloud winds storm flood water muddy drops boots misty coats
+Winter:frost boots scarf lodge slope chill snowy glove coats hills
+Safari:tiger zebra rhino lions hippo snake hyena birds herds grass
+Kitchen:knife plate spoon glass table stove forks bowls flour spice
+Art class:paint brush frame paper easel chalk shade lines board craft
+Office:chair paper phone desks clips notes files mouse books clock
+Mountain:climb trail peaks ridge rocks trees slope birds river views
+Bakery:yeast flour dough cakes rolls bread cream tarts sugar icing
+Music:drums piano flute brass chord notes songs stage sound voice
+Airport:plane pilot wings cabin seats gates crews board delay tower
+Garden:roots seeds plant grass trees bloom stems vines roses hedge
+On the road:wheel speed drive brake roads lanes signs truck tyres motor
+School:class books exams study maths learn teach grade ruler desks
+City life:shops roads buses taxis train tower hotel plaza parks malls
+Theatre:plays stage actor scene seats drama props dance roles music`)
 function makeBoard(level,key){
-let n=level+5,pack=packs[level],p=pack[(key*13)%pack.length],seed=key>>>0
+let n=level===2?4:level+5,pack=packs[level],p=pack[(key*13)%pack.length],seed=key>>>0
 function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+if(level===0&&key>=10000000&&typeof banks!=='undefined'){
+let id=(key-10000000)%(banks.length*252),group=banks[Math.floor(id/252)]
+let pick=id%252,words=[]
+for(let i=0;i<1024;i++){if(i.toString(2).split('1').length===6&&pick--===0){words=group.words.filter((_,j)=>i&(1<<j));break}}
+p={name:group.name,words}}
 let all=Array.from({length:n*n},(_,i)=>i),adj=all.map(a=>all.filter(b=>Math.max(Math.abs(a%n-b%n),Math.abs(Math.floor(a/n)-Math.floor(b/n)))===1))
 let route=[],used=new Set(),budget=3000
 function walk(i){
@@ -92,12 +138,11 @@ if(!walk(Math.floor(rand()*all.length)))route=all.map(i=>Math.floor(i/n)%2?i+n-1
 return {...p,n,paths:p.words.map(w=>route.splice(0,w.length))}}
 
 
-
 const $=id=>document.getElementById(id),board=$('board'),modal=$('modal'),colors=['#74e3cd','#ffab98','#bdadff','#ffda80','#9cdaff','#f6a7d6']
 let data={},persist=false
 try{data=JSON.parse(localStorage.wordtide4||'{}')}catch{}
 function save(){try{localStorage.wordtide4=JSON.stringify(data);persist=true}catch{persist=false}}
-const hosted=location.protocol.startsWith('http');let pending=false,online,me,info={},installEvent;
+const native=window.WordtideNative,hosted=native?!!native.origin:location.protocol.startsWith('http');let pending=false,online,me,info={},installEvent;
 let mode,state,p,tiles,path=[],drag=false,tap=false,audio,ids,n,offset=0
 const near=(a,b)=>Math.max(Math.abs(a%n-b%n),Math.abs(Math.floor(a/n)-Math.floor(b/n)))===1
 const today=()=>Math.floor(Date.now()/86400000)
@@ -110,7 +155,7 @@ function message(t,active=false){$('msg').textContent=t;$('msg').className='msg'
 function render(){
 path=[];drag=false;board.innerHTML=ids.map(i=>'<button class="tile"><span></span></button>').join('')+'<svg id="lines"></svg>';tiles=[...board.querySelectorAll('button')];if(mode==="daily")tiles.forEach((t,i)=>{t.firstChild.textContent=p.letters[state.order[i]];t.onclick=e=>{if(!e.detail)pick(i)}})
 $('slots').innerHTML=p.words.map((w,k)=>{let yes=state.found.includes(k);state.paths[k].forEach((i,j)=>{let t=tiles[i];t.firstChild.textContent=w[j];t.disabled=yes;if(yes){t.classList.add('used');t.style.setProperty('--c',colors[k])}t.onclick=e=>{if(!e.detail)pick(i)}})
-return yes?'<div class="slot done" style="background:'+colors[k]+'">'+w+'</div>':'<div class="slot">'+(mode==='expert'?'?':'• '.repeat(w.length).trim())+'</div>'}).join('')
+return yes?'<div class="slot done" style="background:'+colors[k]+'">'+w+'</div>':'<div class="slot">'+((mode==='expert'||mode==='voyage'&&state.level===1)?'?':'• '.repeat(w.length).trim())+'</div>'}).join('')
 $('score').textContent=state.found.length+' / '+p.words.length+' words';message(complete()?'Board cleared!':'Swipe or tap to link nearby letters')
 $('hint').textContent=complete()?'Results':(mode==='daily'||mode==='local')?'Rules':'Hint'+(state.hints?' · '+state.hints:'');draw()}
 function draw(){
@@ -144,10 +189,10 @@ function show(title,body,buttons){modal.close();modal.innerHTML='<h2>'+title+'</
 function check(){if(mode==='daily')return submit();
 let w=word(),k=p.words.indexOf(w)
 if(k<0||state.found.includes(k))return clearPath(w+' · Try another path')
-state.moves.push(path.map(i=>state.order[i]));state.found.push(k)
+pulse();state.moves.push(path.map(i=>state.order[i]));state.found.push(k)
 if(complete()){state.time=Math.max(1,Math.ceil((Date.now()-state.start)/1000))
 if(!['daily','local'].includes(mode)){let t=state.time+30*state.hints;data.wins=(data.wins||0)+1;data[mode+'Best']=Math.min(t,data[mode+'Best']||Infinity)}}
-save();render();message(w+' ✓',true);tone(9);setTimeout(()=>tone(14),100)
+save();render();message(w+' ✓',true);spark();tone(9);setTimeout(()=>tone(14),100)
 state.paths[k].forEach((i,j)=>tiles[i].animate?.([{transform:'scale(.85)'},{transform:'scale(1.07)'},{transform:'scale(1)'}],{duration:320,delay:j*45}))
 if(complete())finish()}
 function init(level,key){
@@ -155,15 +200,16 @@ let b=makeBoard(level,key)
 return {key,level,paths:b.paths,order:Array.from({length:b.n*b.n},(_,i)=>i),found:[],moves:[],hints:0,start:Date.now()}}
 function load(m,next=false){if(pending)return;
 mode=m
+if(['hard','expert','voyage'].includes(m))data.lastMode=m
 if(!['daily','local'].includes(m)&&(!data[m]||next)){
-let level=+(m==='expert'),len=packs[level].length
-let key=Math.floor(Math.random()*10000000)
+let level=m==='voyage'?stageLevel():+(m==='expert'),len=packs[level].length
+let key=Math.floor(Math.random()*9999999)
 if(data[m]?.key%len===key%len)key++
-data[m]=init(level,key)}
+if(m==='voyage')key=voyageKey();else if(m==='hard'&&key%4!==0)key+=10000000;data[m]=init(level,key)}
 state=m==="daily"?online:data[m];p=m==="daily"?online.p:makeBoard(state.level,state.key);n=p.n;ids=state.order.map((_,i)=>i)
 board.style.gridTemplateColumns='repeat('+n+',1fr)'
-for(let k of ['daily','hard','expert'])$(k).className=(k===m||k==='daily'&&m==='local')?'on':''
-$('label').textContent=((m==='daily'||m==='local')?(state.online?'WORLD DAILY':'OFFLINE DAILY'):m.toUpperCase())+'  ·  '+n+' × '+n
+for(let k of ['voyage','daily','hard','expert'])$(k).className=(k===m||k==='daily'&&m==='local')?'on':''
+$('label').textContent=((m==='daily'||m==='local')?(state.online?'WORLD DAILY':'OFFLINE DAILY'):m==='voyage'?'VOYAGE '+(data.stage||1)+' / 60':m.toUpperCase())+'  ·  '+n+' × '+n
 $('theme').textContent=p.name
 save();render();tick()}
 function fmt(t){return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
@@ -177,11 +223,12 @@ if(mode==='daily'||mode==='local')return help()
 let k=p.words.findIndex((w,k)=>!state.found.includes(k)),a=state.paths[k]
 let count=Math.min(a.length,path.length&&path.every((i,j)=>i===a[j])?path.length+1:2)
 state.hints++;save();path=a.slice(0,count);draw();tone(6);$('hint').textContent='Hint · '+state.hints;if(count===a.length)check();else message(word()+'…  Keep tapping')}
-function help(){show('How to play','Find words matching the title. Swipe or tap touching letters, including diagonals. Tap the last letter to clear. Correct words lock into their assigned places.<br><br>Hard shows lengths as dots. Expert hides lengths. Each hint adds 30 seconds to your practice result.<br><br>Daily has five 5-letter words and no hints. The timer keeps running when you leave.',['Play'].map(x=>[x]))}
+function help(){show('How to play','Find words matching the title. Swipe or tap touching letters, including diagonals. Tap the last letter to clear. Correct words lock into their assigned places.<br><br>Hard shows lengths as dots. Expert hides lengths. Each hint adds 30 seconds to your practice result.<br><br>Voyage starts with four-letter words and builds to hidden lengths. Daily has five 5-letter words and no hints. The timer keeps running when you leave.',['Play'].map(x=>[x]))}
 $('help').onclick=help
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 async function api(route,body={}){
 if(!hosted)throw Error('Open the hosted game to use online features.')
+if(native)return native.request(route,body)
 let r=await fetch('/api/'+route,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(9000)})
 let v=await r.json();if(!r.ok)throw Error(v.error||'Try again later.');return v}
 function problem(e,retry){show('Couldn’t connect',esc(e.message)+'<br>Practice remains available.',[['Close'],['Try again',retry]])}
@@ -194,14 +241,14 @@ const skins={Midnight:0,Lagoon:1,Aurora:6,Sunset:21}
 function regionSelect(id,value='',empty='Worldwide'){
 let names=new Intl.DisplayNames(['en'],{type:'region'})
 return '<select aria-label="Country or region" id="'+id+'"><option value="">'+empty+'</option>'+info.countries.map(c=>[c,names.of(c)]).sort((a,b)=>a[1].localeCompare(b[1])).map(([c,n])=>'<option value="'+c+'" '+(c===value?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select>'}
-function auth(create=true,err=''){
-show(create?'Join Wordtide':'Welcome back',create?'Your username and optional country appear on scoreboards. Both are fixed for this account.<label for="username">Public username</label><input id="username" autocomplete="username" maxlength="18" placeholder="3–18 letters, digits or _"><label for="region">Country or region</label>'+regionSelect('region','','Keep private'):'<label for="code">Private sign-in code</label><input id="code" type="password" autocomplete="current-password" placeholder="Paste your saved code">',[['Cancel'],[create?'I have a code':'Create account',()=>auth(!create)],[create?'Create account':'Sign in',async()=>{
+function auth(create=true,err='',recover=false){
+show(create?'Join Wordtide':recover?'Recover account':'Welcome back',create?'By joining, you accept the terms under More. Your username and optional country appear on scoreboards. Both are fixed for this account.<label for="username">Public username</label><input id="username" autocomplete="username" maxlength="18" placeholder="3–18 letters, digits or _"><label for="region">Country or region</label>'+regionSelect('region','','Keep private'):'<label for="code">'+(recover?'Recovery key':'Private sign-in code')+'</label><input id="code" type="password" autocomplete="current-password" placeholder="Paste your saved code">',[['Cancel'],...(!create&&!recover?[['Use recovery key',()=>auth(false,'',true)]]:[]),[create?'I have a code':'Create account',()=>auth(!create)],[create?'Create account':recover?'Replace both keys':'Sign in',async()=>{
 let b=create?{name:$('username').value.trim(),region:$('region').value}:{code:$('code').value.trim()}
-try{let r=await api(create?'register':'login',b);setProfile(r)
-if(r.code){show('Save your code','This is the only key to your account. Store it privately before closing. Anyone with this code can sign in. There is no email reset.<textarea id="key" aria-label="Private sign-in code" readonly>'+r.code+'</textarea>',[['I saved it',profile]])
+try{let r=await api(create?'register':recover?'recover':'login',b);setProfile(r)
+if(r.code){show('Save your code','Store your sign-in code privately before closing. Anyone with this code can sign in. Keep the separate recovery key somewhere safe too. Each recovery replaces both keys.<textarea id="key" aria-label="Private sign-in code" readonly>'+r.code+'</textarea><label>Recovery key</label><textarea readonly>'+r.backup+'</textarea>',[['I saved it',profile]])
 $('key').onclick=()=> $('key').select()
-let copy=document.createElement('button');copy.textContent='Copy private code';copy.onclick=async()=>{try{await navigator.clipboard.writeText(r.code);copy.textContent='Copied'}catch{$('key').select()}};modal.insertBefore(copy,modal.lastChild);modal.addEventListener('close',()=>{let k=key;if(k){k.value='';k.textContent=''}copy.onclick=null},{once:true})}
-else profile()}catch(e){auth(create,e.message)}}]])
+let copy=document.createElement('button');copy.textContent='Copy both keys';copy.onclick=async()=>{try{await navigator.clipboard.writeText('Sign-in: '+r.code+'\nRecovery: '+r.backup);copy.textContent='Copied'}catch{$('key').select()}};modal.insertBefore(copy,modal.lastChild);modal.addEventListener('close',()=>{let k=key;if(k){modal.querySelectorAll('textarea').forEach(x=>{x.value='';x.textContent=''})}copy.onclick=null},{once:true})}
+else profile()}catch(e){auth(create,e.message,recover)}}]])
 if(err){let d=document.createElement('div');d.className='warning';d.textContent=err;modal.prepend(d)}}
 const grid=items=>'<div class="grid">'+items.map(([v,t])=>'<div><b>'+v+'</b>'+t+'</div>').join('')+'</div>'
 function practiceStats(){return grid([[data.wins||0,'Cleared'],[data.hardBest?fmt(data.hardBest):'—','Hard best'],[data.expertBest?fmt(data.expertBest):'—','Expert best']])}
@@ -210,7 +257,7 @@ if(!hosted)return show('Practice stats',practiceStats()+'Accounts, streaks and t
 try{setProfile(await api('me'))}catch(e){return problem(e,profile)}
 if(!me)return show('Your profile',practiceStats()+'Create an account for daily streaks, rewards and weekly tournaments.',[['Back'],['Sign in',()=>auth(false)],['Create account',()=>auth()]])
 let m=me
-show(m.name,'<span class="tag">'+(m.region||'Worldwide')+' · '+m.pearls+' pearls</span>'+grid([[m.streak,'Day streak'],[m.best,'Best streak'],[m.wins,'Daily wins'],[m.high,'Best score'],[m.fastest?fmt(m.fastest):'—','Fastest'],[m.total,'Total pts']])+'<b>Achievements</b>'+[[m.wins,'First tide','Finish a daily'],[m.clean,'Clear water','No wrong words'],[m.best>=7,'Seven suns','7-day login streak'],[m.fastest&&m.fastest<=60,'Speedster','Finish within 60s'],[m.wins>=30,'Navigator','30 daily wins']].map(([yes,t,d])=>'<div class="badge '+(yes?'':'locked')+'"><b>'+(yes?'★':'☆')+'</b>'+t+' · '+d+'</div>').join('')+'<div class="sub">Practice on this device</div>'+practiceStats(),[['Back'],['Sign out',()=>show('Sign out?','You’ll need your saved code to return.',[['Cancel'],['Sign out',async()=>{try{await api('logout');online=null;if(mode==='daily')load('hard');setProfile({countries:info.countries})}catch(e){problem(e,profile)}}]])],['Pearl rewards',rewards]])}
+show(m.name,'<span class="tag">'+(m.region||'Worldwide')+' · '+m.pearls+' pearls</span>'+grid([[m.streak,'Day streak'],[m.best,'Best streak'],[m.wins,'Daily wins'],[m.high,'Best score'],[m.fastest?fmt(m.fastest):'—','Fastest'],[m.total,'Total pts']])+'<b>Achievements</b>'+[[m.wins,'First tide','Finish a daily'],[m.clean,'Clear water','No wrong words'],[m.best>=7,'Seven suns','7-day login streak'],[m.fastest&&m.fastest<=60,'Speedster','Finish within 60s'],[m.wins>=30,'Navigator','30 daily wins']].map(([yes,t,d])=>'<div class="badge '+(yes?'':'locked')+'"><b>'+(yes?'★':'☆')+'</b>'+t+' · '+d+'</div>').join('')+'<div class="sub">Practice on this device</div>'+practiceStats(),[['Back'],['Sign out',()=>show('Sign out?','You’ll need your saved code to return.',[['Cancel'],['Sign out',async()=>{try{await api('logout');online=null;if(mode==='daily')load('hard');setProfile({countries:info.countries})}catch(e){problem(e,profile)}}]])],['Manage account',manage],['Pearl rewards',rewards]])}
 function rewards(){
 show('Pearl rewards','<span class="tag">'+me.pearls+' pearls · Day '+me.streak+'</span><br>Open the game while signed in each UTC day. Earn 1 pearl on day one, 2 on day two and up to 7 per day. Unlocks are permanent.'+Object.entries(skins).map(([n,c])=>'<button class="plain" data-theme="'+n+'" '+(me.pearls<c?'disabled':'')+'>'+n+' · '+(me.pearls<c?c+' pearls':document.body.dataset.skin===n?'Selected':'Use theme')+'</button>').join(''),[['Back',profile]])
 modal.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{data.skin=b.dataset.theme;document.body.dataset.skin=data.skin;save();rewards()})}
@@ -228,7 +275,7 @@ let solved=r.solved,order=online?.day===r.day?online.order:Array.from({length:25
 let words=Array(5).fill('.....'),paths=Array.from({length:5},()=>[])
 solved.forEach(({word,cells},i)=>{words[i]=word;paths[i]=cells.map(v=>order.indexOf(v))})
 online={day:r.day,order,paths,found:solved.map((_,i)=>i),online:true,start:Date.now()-r.elapsed,time:r.time,points:r.points,p:{name:r.name,letters:r.letters,n:5,words}}
-load('daily');if(r.wrong)message('Try another word');else if(complete())finish();else if(solved.length){tone(12);message(solved.at(-1).word+' ✓',true)}}
+load('daily');if(r.wrong)message('Try another word');else if(complete())finish();else if(solved.length){pulse();spark();tone(12);message(solved.at(-1).word+' ✓',true)}}
 async function startDaily(){if(pending)return;pending=true;try{let r=await api('start');pending=false;sync(r)}catch(e){pending=false;problem(e,daily)}}
 async function submit(){
 if(pending)return
@@ -237,7 +284,7 @@ let round=state,b={day:state.day,seq:state.found.length,path:path.map(i=>state.o
 pending=true;clearPath('Checking…')
 try{let r=await api('move',b);pending=false;if(state===round)sync(r)}
 catch(e){pending=false;message(e.message);if(e.message.includes('expired'))daily()}}
-function finish(){
+function finish(){if(mode==='voyage')return endStage();
 tick()
 let dailyRound=['daily','local'].includes(mode)
 let t=state.time+30*(state.hints||0)
@@ -248,32 +295,78 @@ async function ranks(period='today',region=''){
 if(!hosted)return show('World rankings','The downloadable edition supports offline practice. World and country rankings require the hosted version.',[['Back'],['Practice stats',profile]])
 try{let r=await api('ranks',{period,region});info.countries=r.countries
 let weekly=period!=='today'
-show('World rankings','<div class="split">'+[['today','Today'],['week','This week'],['previous','Last week']].map(([v,t])=>'<button class="'+(period===v?'chosen':'')+'" data-period="'+v+'">'+t+'</button>').join('')+'</div><div class="sub">'+dateOf(r.start)+(weekly?' to '+dateOf(r.start+6):'')+' UTC</div>'+regionSelect('filter',region)+(weekly?'<div class="sub">Tournament · Sum of daily scores</div>':'')+(r.rows.length?'<table><tr><th>#</th><th>Player</th><th>Pts</th></tr>'+r.rows.map(x=>'<tr class="'+(x.me?'me':'')+'"><td>'+(x.pos===1?'🏆':x.pos)+'</td><td>'+esc(x.name)+' '+x.region+(weekly?'<br><span class="sub">'+x.games+' rounds</span>':'')+'</td><td>'+x.points+'</td></tr>').join('')+'</table>':'<br>No finishes yet.'),[['Back'],['Play Daily',daily]])
+show('World rankings','<div class="split">'+[['today','Today'],['week','This week'],['previous','Last week']].map(([v,t])=>'<button class="'+(period===v?'chosen':'')+'" data-period="'+v+'">'+t+'</button>').join('')+'</div><div class="sub">'+dateOf(r.start)+(weekly?' to '+dateOf(r.start+6):'')+' UTC</div>'+regionSelect('filter',region)+(weekly?'<div class="sub">Tournament · Sum of daily scores</div>':'')+(r.rows.length?'<table><tr><th>#</th><th>Player</th><th>Pts</th></tr>'+r.rows.map(x=>'<tr class="'+(x.me?'me':'')+'"><td>'+(x.pos===1?'🏆':x.pos)+'</td><td>'+esc(x.name)+' '+x.region+(weekly?'<br><span class="sub">'+x.games+' rounds</span>':'')+'</td><td>'+x.points+'</td></tr>').join('')+'</table>':'<br>No finishes yet.'),[['Back'],...(me?[['Report or hide a player',moderate]]:[]),['Play Daily',daily]])
 $('filter').onchange=e=>ranks(period,e.target.value);modal.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>ranks(b.dataset.period,region))}
 catch(e){problem(e,()=>ranks(period,region))}}
 async function share(){
 let text='Wordtide · '+(mode==='daily'?'World daily '+dateOf(state.day):mode==='local'?'Practice daily':mode.toUpperCase()+' · '+p.name)
 if(complete())text+='\n'+(state.points?state.points+' pts · ':'')+fmt(state.time+(state.hints||0)*30)+' · '+p.words.length+'/'+p.words.length+' words'
 text+='\nCan you beat me?'
-let url=hosted?location.origin+'/' + (mode==='daily'?'?daily='+state.day:mode==='local'?'?practice='+state.day:'?mode='+mode+'&board='+state.key):''
-if(navigator.share)try{await navigator.share({title:'Wordtide',text,...(url?{url}:{})});return}catch(e){if(e.name==='AbortError')return}
+let url=hosted&&mode!=='voyage'?(native?.origin||location.origin)+'/' + (mode==='daily'?'?daily='+state.day:mode==='local'?'?practice='+state.day:'?mode='+mode+'&board='+state.key):''
+if(native)return native.share(text,url);if(navigator.share)try{await navigator.share({title:'Wordtide',text,...(url?{url}:{})});return}catch(e){if(e.name==='AbortError')return}
 show('Share challenge','<textarea id="result" readonly></textarea>',[['Done']]);$('result').value=text+'\n'+url;$('result').select()
 try{await navigator.clipboard.writeText($('result').value);modal.querySelector('h2').textContent='Result copied'}catch{}}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e})
 $('install').onclick=async()=>{
 if(installEvent){await installEvent.prompt();installEvent=null;return}
 show('Install Wordtide',hosted?'On iPhone, open in Safari, tap Share and choose Add to Home Screen.<br><br>On Android, use the Chrome menu and select Install app or Add to Home screen.<br><br>Practice works offline after the first successful load. Rankings require a connection.':'Open the hosted HTTPS game to install it on your home screen.',[['Got it']])}
-if(hosted&&'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})
+if(!native&&hosted&&'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})
 $('daily').onclick=daily;$('hard').onclick=()=>load('hard');$('expert').onclick=()=>load('expert');$('ranks').onclick=()=>ranks()
 $('profile').onclick=profile;$('share').onclick=share
-window.onresize=draw;soundIcon();load('hard')
+window.onresize=draw;soundIcon();load(data.lastMode||'voyage')
 async function boot(){
 if(hosted)try{setProfile(await api('me'))}catch{}
 let q=new URLSearchParams(location.search),m=q.get('mode'),k=Number(q.get('board'))
 if(q.has('daily')){if(+q.get('daily')!==(info.day??today()))show('Challenge ended','That daily puzzle has closed.',[['Back'],['Today’s challenge',daily]]);else daily()}
 else if(q.has('practice'))offline()
-else if(['hard','expert'].includes(m)&&Number.isInteger(k)&&k>=0&&k<10000000)show('Challenge received','Play this '+m+' board? This replaces your current '+m+' practice round.',[['Cancel'],['Play',()=>{data[m]=init(+(m==='expert'),k);load(m)}]])
-if(hosted&&location.search)history.replaceState(null,'','/')}
+else if(['hard','expert'].includes(m)&&Number.isInteger(k)&&k>=0&&k<20000000)show('Challenge received','Play this '+m+' board? This replaces your current '+m+' practice round.',[['Cancel'],['Play',()=>{data[m]=init(+(m==='expert'),k);load(m)}]])
+if(q.has('delete')){if(me)manage();else profile()};if(hosted&&location.search)history.replaceState(null,'','/')}
+function stageLevel(){return (data.stage||1)<=12?2:data.stage<=42?0:1}
+function voyageKey(){let a=data.stage||1;return a<=12?a-1:a<=42?10000000+((a-13)*253)%6048:5000+a}
+function spark(){if(!board.appendChild||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+for(let i=0;i<16;i++){let t=document.createElement('i'),a=i*Math.PI/8;t.style.setProperty('--x',Math.cos(a)*155+'px');t.style.setProperty('--y',Math.sin(a)*155+'px');board.appendChild(t);setTimeout(()=>t.remove(),780)}}
+function pulse(){if(!data.quiet)native?.pulse();if(!data.mute)[7,12,16].forEach((v,i)=>setTimeout(()=>tone(v),i*85))}
+function endStage(){
+let a=data.stage||1
+data.stars??={};data.stars[a]=Math.max(data.stars[a]||0,Math.max(1,3-state.hints));save()
+let total=Object.values(data.stars).reduce((a,b)=>a+b,0)
+show(a===60?'Voyage complete':'Stage '+a+' cleared','<span class="tag">'+('★'.repeat(data.stars[a]))+'</span> · '+fmt(state.time)+'<br>'+total+' of 180 stars'+([12,42].includes(a)?'<br>Next up · '+(a===12?'5 × 5 grid':'6 × 6 with hidden lengths'):''),
+[['View board'],['Replay',()=>load('voyage',true)],a===60?['View voyage',mapVoyage]:['Next stage',()=>{data.stage=a+1;load('voyage',true)}]])}
+function mapVoyage(){
+let a=data.stage||1
+let chart=Array.from({length:60},(_,i)=>'<span class="'+(i+1===a?'next':data.stars?.[i+1]?'won':'')+'">'+(i+1)+'</span>').join('')
+show('Your voyage','Stages 1–12 · Sheltered bay<br>13–42 · Open water<br>43–60 · Deep ocean<div class="chart">'+chart+'</div>Use fewer hints to earn more stars.',[['Back'],['Stage '+a,()=>{load('voyage');if(complete())endStage()}]])}
+$('voyage').onclick=mapVoyage
+function manage(){show('Account controls','Replacing your keys signs out every other session. Store both new keys privately.',[['Back'],['Get fresh keys',()=>rotateKeys()],['Delete account',removeAccount]])}
+async function rotateKeys(){try{let r=await api('rotate');show('Save both keys','New sign-in code<textarea readonly>'+r.code+'</textarea>New recovery key<textarea readonly>'+r.backup+'</textarea>',[['Saved',profile]])
+modal.addEventListener('close',()=>modal.querySelectorAll('textarea').forEach(t=>{t.value='';t.textContent=''}),{once:true})}catch(e){problem(e,manage)}}
+function removeAccount(){show('Delete account?','This permanently removes your account, sessions and ranked history. Device practice progress stays here. Type your username to confirm.<input id="confirmName" autocomplete="off">',[['Cancel'],['Permanently delete',async()=>{try{await api('delete',{name:$('confirmName').value});online=null;setProfile({countries:info.countries});load('hard');show('Account deleted','Your account and ranked results were removed.',[['Close']])}catch(e){problem(e,manage)}}]])}
+function moderate(){
+show('Player controls','Enter the exact public username. Reports also hide that player from your boards.<input id="target" maxlength="18"><select id="reason"><option>Abusive name</option><option>Impersonation</option><option>Suspected cheating</option></select>',[['Back'],...['Unhide','Hide','Report'].map(action=>[action,async()=>{try{await api('moderate',{action,name:$('target').value,reason:$('reason').value});show('Saved',action==='Report'?'Report received.':'Preference updated.',[['Return',()=>ranks()]])}catch(e){problem(e,moderate)}}])])}
+const installApp=$('install').onclick
+function soundscape(){
+if(data.mute||!data.music||document.hidden)return
+try{audio??=new AudioContext()
+let notes=[0,4,7,11,9,7,4,2,0,7,12,14,11,7,4,2],i=0
+function play(){
+if(data.mute||!data.music||document.hidden)return
+let o=audio.createOscillator(),g=audio.createGain(),a=audio.currentTime
+o.frequency.value=164.81*2**(notes[i++%notes.length]/12)
+g.gain.setValueAtTime(.00001,a);g.gain.exponentialRampToValueAtTime(.026,a+.13);g.gain.exponentialRampToValueAtTime(.00001,a+2.6)
+o.connect(g).connect(audio.destination);o.start();o.stop(a+2.7)
+musicTimer=setTimeout(play,825)}
+clearTimeout(musicTimer);audio.resume();play()}catch{}}
+let musicTimer
+document.addEventListener('pointerdown',()=>{if(!musicTimer)soundscape()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(musicTimer);musicTimer=null}else soundscape()})
+const toggleSound=$('sound').onclick
+$('sound').onclick=()=>{toggleSound();if(!data.mute)soundscape()}
+
+$('install').onclick=()=>show('More','Play offline without an account. Daily scores require a connection.',[['Close'],['How to play',help],[data.music?'Turn music off':'Turn music on',()=>{data.music=!data.music;if(data.music){data.mute=false;soundIcon();soundscape()}save()}],['Privacy',()=>readPage('privacy')],['Terms',()=>readPage('terms')],['Support & deletion',()=>readPage('support')],...(native?[[data.quiet?'Enable haptics':'Disable haptics',()=>{data.quiet=!data.quiet;save()}]]:[['Install game',installApp]]),['Clear practice data',()=>show('Reset practice?','This removes saved boards, stars and local bests on this device. Your online account stays active.',[['Cancel'],['Reset',()=>{data={};save();load('voyage')}]])]])
+function readPage(key){show({privacy:'Privacy',support:'Support',terms:'Terms'}[key],pages[key],[['Close'],...(key==='support'?[['My profile',profile]]:[])])}
+if(document.querySelector){let splash=document.createElement('div');splash.id='intro';splash.innerHTML=document.querySelector('header strong').outerHTML;document.body.append(splash);setTimeout(()=>splash.remove(),1350)}
+const pages={"privacy":"Wordtide stores practice progress, sound settings and themes on this device. You can clear practice data under More. Accounts are optional. Your username, chosen region and scores are public. We store hashed sign-in and recovery keys, session records, streaks, rewards, completed words, round times, guesses counted as misses, reports and hidden-player preferences to run the competition. We use network addresses for short-lived rate limits. Hosting providers may keep operational logs. The game contains no ads or third-party analytics.<br><br>Sessions last up to 30 days. Account records remain until deletion. Deletion removes account-linked records from the live database. Backup and host log retention depend on the operator. Contact the publisher via Support about access or deletion.","terms":"Use a pseudonym and keep your keys private. Play fairly with one account. No bots, harassment, impersonation or offensive names. Reports may lead to account suspension. Pearls and stars are game rewards with no cash value. Competitions have no prizes. Test builds can change or reset. Access to online features depends on the server.","support":"For help, contact the publisher through the beta invitation. Sign in with a saved private code, or select Sign in → Use recovery key to replace both keys. Existing accounts can create a recovery key under Manage account. Without either key or a signed-in device we cannot verify ownership.<br><br>To erase online data, open My profile → Manage account → Delete account, enter your username and confirm. For practice data use More → Clear practice data."}
+
 boot()
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&hosted&&me&&today()!==info.day)api('me').then(setProfile).catch(()=>{})})
 
