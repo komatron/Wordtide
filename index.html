@@ -1,0 +1,282 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101d38"><title>Wordtide</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#101d38;color:#fff9e9;font:600 16px system-ui,sans-serif;text-align:center;user-select:none;overscroll-behavior:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.96)}main{width:min(94vw,440px);margin:auto;padding: max(10px,env(safe-area-inset-top)) 0 14px}header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between}header{padding:0 5px 12px}strong{font:bold italic 32px Georgia;letter-spacing:-1.7px}strong svg{width:38px;vertical-align:middle;margin-right:6px}header button,footer button{background:#203352;border-radius:50px;min-width:42px;height:42px;display:inline-grid;place-items:center}button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav{background:#09152d;border-radius:30px;padding:4px;margin:0 4px 14px}nav button{width:50%;padding:9px;border-radius:28px;font-size:14px;color:#a5b7d4}nav .on{background:#73e4cc;color:#102840}section{position:relative;overflow:hidden;border-radius:23px;height:clamp(112px,18svh,156px);background:#53497d}section svg{position:absolute;inset:0;width:100%;height:100%}h1,small{position:relative;display:block;margin:0;text-shadow:0 2px 5px #442e58aa}small{padding-top:13px;font-size:11px;letter-spacing:2px}h1{font:bold clamp(25px,4svh,34px) Georgia;margin-top:3px}.row{gap:6px;margin:15px 2px 0}.slot{flex:1;border-radius:12px;background:#203352;height:42px;display:grid;place-items:center;color:#9db4d3;font-size:14px;letter-spacing:1px}.done{color:#122440}.msg{height:47px;display:grid;place-items:center;font-size:14px;color:#bbcee8}.active{color:#ffda86;font-size:20px;letter-spacing:3px}
+#board{width:min(91vw,397px,max(282px,46svh));aspect-ratio:1;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(7px,1.25svh,12px);touch-action:none;position:relative}
+.tile{border-radius:21%;background:var(--c,#fff6df);box-shadow:inset 0 -5px #33284c33,inset 0 2px #ffffff6b,0 4px 0 #07152e;display:grid;place-items:center;font:bold min(9vw,4.6svh,42px) Arial;color:#172745;position:relative;padding-bottom:4px;transition:background .12s,transform .12s}.tile span{z-index:2}.tile.sel{background:#ffda85;top:-3px}.tile.used{box-shadow:inset 0 -4px #142a4426}.tile.used span{opacity:.78}#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}footer{margin:21px auto 0;width:min(96%,397px);color:#eaf3ff;font-size:14px}footer button{padding:0 15px;display:flex;gap:7px;justify-content:center}footer svg{color:#ffcf76}footer span{font-size:13px;color:#b7c9e3}dialog{color:inherit;background:#1c3051;border:1px solid #435676;border-radius:24px;width:min(90%,370px);padding:26px;line-height:1.55}dialog::backdrop{background:#050e24cb}h2{font:bold 30px Georgia;margin:0}p{font-size:15px;color:#d3e4f8}dialog button{display:block;width:100%;padding:12px;margin-top:10px;border-radius:24px;background:#314969}dialog button:last-child{background:#75e6cd;color:#102840} @media(max-height:740px){section{height:102px}header{padding-bottom:6px}nav{margin-bottom:8px}.row{margin-top:9px}.slot{height:35px}.msg{height:38px}footer{margin-top:13px}small{padding-top:7px}}
+
+nav button{padding:10px 0;font-size:13px;width:25%}.row{display:grid;grid-template-columns:repeat(3,1fr);margin-top:10px}.slot{font-size:12px;height:28px;letter-spacing:.5px}.slot.done{font-size:11px}section{height:clamp(90px,14svh,130px)}h1{font-size:25px}small{padding-top:7px}.msg{height:39px}#board{width:min(91vw,405px,max(282px,47svh));gap:6px}.tile{font-size:min(6.6vw,3.8svh,32px)}footer{margin-top:14px}dialog{max-height:85svh;overflow:auto}table{width:100%;font-size:13px;text-align:left;border-collapse:collapse}td,th{padding:7px 2px;border-bottom:1px solid #40516c}td:last-child,th:last-child{text-align:right}.me{color:#74e3cd}.tag{color:#ffda85;font-size:13px}#clock{font-variant-numeric:tabular-nums;color:#ffda85;font-size:15px}header{gap:5px}strong{font-size:28px}header button{min-width:36px;height:36px}
+@media(max-height:700px){section{height:82px}nav button{padding:6px 0}.slot{height:23px}h1{font-size:21px}.msg{height:32px}#board{width:min(90vw,46svh)}footer{margin-top:9px}}
+aside{display:flex;justify-content:space-around;gap:6px;margin:10px auto 0;max-width:397px;padding-bottom:env(safe-area-inset-bottom)}aside button{color:#a9cbe0;min-height:40px;font-size:13px;padding:5px 8px}#profile{color:#74e3cd;max-width:49%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+dialog{padding:22px;overscroll-behavior:contain}dialog p{margin:10px 0}input,select,textarea{border:1px solid #476584;border-radius:12px;width:100%;padding:12px;background:#102340;color:#fff;font:500 16px system-ui;user-select:text}label{display:block;text-align:left;color:#b7cfe9;font-size:13px;margin:12px 0 5px}textarea{height:95px;resize:none}dialog button{min-height:42px;padding:9px}dialog button.plain{background:#314969;color:white}dialog .split{display:flex;gap:5px}dialog .split button{margin:0;font-size:12px;background:#102340;color:white}dialog .split .chosen{background:#73e4cc;color:#132541}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:14px 0}.grid div{padding:8px 2px;background:#112643;border-radius:12px;font-size:11px;color:#abbed9}.grid b{display:block;font-size:17px;color:#fff6da}.badge{display:flex;align-items:center;text-align:left;gap:12px;padding:8px 2px;color:#d8e4f3;font-size:13px}.badge b{color:#ffda85;font-size:20px}.locked{opacity:.65}.sub{font-size:12px;color:#b4c9db}.warning{color:#ffcf91;font-size:13px}td{overflow-wrap:anywhere}tbody{font-variant-numeric:tabular-nums}body[data-skin="Lagoon"]{background:#083c48}body[data-skin="Aurora"]{background:#37274e}body[data-skin="Lagoon"] .tile:not(.used,.sel){background:#d4fff0}body[data-skin="Aurora"] .tile:not(.used,.sel){background:#f5e4ff}body[data-skin="Sunset"]{background:#502540}body[data-skin="Sunset"] .tile:not(.used,.sel){background:#ffe2c9}
+@media(max-height:760px){aside{margin-top:3px}footer button{height:36px}#board{width:min(89vw,44svh)}}@media(max-width:360px){strong{font-size:23px}strong svg{width:29px}dialog{padding:16px}.slot.done{font-size:10px}}@media(display-mode:standalone){#install{display:none}}
+</style><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/192.png"><meta name="apple-mobile-web-app-capable" content="yes"></head><body><main>
+<header><strong><svg viewBox="0 0 40 32"><path fill="#73e4cc" d="M0 23C12 26 14 -4 32 4Q40 8 39 17C35 10 27 10 24 18S12 34 0 23"/><path fill="#ffcf76" d="M16 31Q23 29 28 20T40 21Q35 19 31 26T16 31"/><circle cx="8" cy="9" r="5" fill="#ffcf76"/></svg>Wordtide</strong><span id="clock"></span><div><button id="sound" aria-label="Sound"></button> <button id="help" aria-label="How to play">?</button></div></header>
+<nav><button id="daily">Daily</button><button id="hard">Hard</button><button id="expert">Expert</button><button id="ranks">🏆 World</button></nav>
+<section><svg viewBox="0 0 440 150" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#413b79"/><stop offset=".56" stop-color="#f38183"/><stop offset="1" stop-color="#ffda86"/></linearGradient><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#b16d97"/><stop offset="1" stop-color="#344679"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0H440V114H0Z"/><circle cx="220" cy="113" r="37" fill="#ffe198" opacity=".22"/><circle cx="220" cy="113" r="28" fill="#fff1b5"/>
+<path fill="#ffc49a" opacity=".68" d="M0 62H103L69 59Q51 45 26 55L0 52M440 72H292L337 68Q352 59 365 64Q389 51 420 63L440 61"/>
+<path fill="#975880" d="M0 86L55 70 96 93 121 87 182 111H0M440 88L388 77 341 96 319 90 264 111H440"/>
+<path fill="url(#sea)" d="M0 109H440V150H0Z"/><path fill="#ffba8e" d="M172 110H266L205 114 252 117 185 120 241 122 212 126 235 130 197 133 221 129 193 125 208 123 172 120 214 116Z"/>
+<path fill="#4d426e" d="M0 83L74 95 98 106 154 114H0M440 90L369 103 294 114H440"/>
+<path fill="#202e55" d="M0 94L55 103 85 119 118 126 0 134M440 87L365 95 333 117 298 123 440 132"/>
+<path fill="#ffead1" d="M373 100L379 47H391L397 100Z"/><path fill="#e65c59" d="M376 73L393 64 395 76 375 86M374 48L385 38 396 48Z"/><path fill="#332d56" d="M376 48H394V61H376ZM383 99V89H389V99M372 59H398V63H372Z"/><path fill="#ffdf7b" d="M379 50H391V58H379Z"/><path fill="#fff3ae" opacity=".25" d="M379 51L284 69 379 57Z"/>
+<path stroke="#342e55" stroke-width="2" fill="none" d="M52 37q7 -2 11 5q3 -7 12 -7M85 51q5 -1 8 4q2 -5 9 -5M37 51q4 0 6 4q3 -4 7 -3"/>
+<path fill="#152549" d="M0 111L49 122 86 139 152 150H0M440 116L395 122 367 137 281 150H440"/>
+<path stroke="#ffbb9f" stroke-linecap="round" d="M139 124h17m-38 6h11m129 -8h23m-8 11h25m-122 5h21m32 3h18"/></svg>
+<small id="label"></small><h1 id="theme"></h1></section>
+<div class="row" id="slots"></div><div class="msg" id="msg" role="status"></div><div id="board"></div>
+<footer><button id="hint"><svg viewBox="0 0 24 24"><path d="M9 18Q9 15 7 13A7 7 0 1 1 17 13Q15 15 15 18ZM10 22H14"/></svg>Hint</button><span id="score"></span><button id="rotate"><svg viewBox="0 0 24 24"><path d="M21 10A9 9 0 1 0 19 18M21 4V10H15"/></svg>Rotate</button></footer><aside><button id="profile">My profile</button><button id="install">Install</button><button id="share">Share</button></aside></main><dialog id="modal"></dialog>
+<script>
+const packs=[
+`At the beach:shore waves shell sunny coast
+Night sky:stars comet orbit lunar space
+Into the woods:trees trail grove leaves moss
+Fresh fruit:apple grape melon peach mango
+On the menu:bread pasta steak salad fries
+Heavy weather:storm cloud windy rainy flood
+At the wheel:drive wheel brake speed tyres
+In the band:piano drums brass flute voice
+Bookshop:novel pages story print words
+Winter break:frost scarf boots chilly snow
+Film set:scene actor props stunt movie
+Riverside:water trout heron reeds stone
+Kitchen shelf:flour sugar spice sauce honey
+Beneath the sea:shark coral whale squid ocean
+Magic show:spell trick magic wand rabbit
+Out on deck:boats sails ropes knots cargo
+Stage lights:stage dance music crowd seats
+Get moving:climb sprint jump march skate
+Dawn chorus:robin eagle raven finch goose
+Hidden treasure:coins chest jewels gold vault
+At the office:chair paper files mouse desks
+In the garden:plant roots bloom grass seeds
+City streets:shops roads signs taxis buses
+Around the world:earth north south globe atlas
+Sweet shop:candy fudge sweet sugar taffy
+Deep in the cave:rocks caves bats tunnel light
+High country:ridge slope peaks rocky trail
+Puzzle box:clues solve logic brain think
+Game day:score match coach teams field
+In the studio:paint brush easel paper frame
+Clockwork:hours alarm watch clock hands
+Wild kingdom:tiger zebra panda horse otter`,
+`Open water:anchor sailor island voyage vessel breeze
+In the bakery:butter pastry cookie muffin loaves crumbs
+Animal tracks:rabbit badger monkey donkey jaguar lizard
+Summer garden:flower garden petals pollen leaves branch
+At the airport:flight runway ticket travel pilot baggage
+Stargazing:planet galaxy rocket meteor saturn cosmos
+Winter escape:frozen gloves jacket resort slopes winter
+On the stage:rhythm singer guitar melody lyrics chorus
+By the shore:pebble castle shells sunset gentle breeze
+In the library:author covers novels copies reader volume
+Adventure:explore quest danger jungle hidden secret
+In the city:street bridge subway market square towers
+Cryptic clues:riddle puzzle answer reason cipher clever
+Colour wheel:yellow orange purple violet indigo silver
+In the kitchen:carrot garlic pepper tomato celery potato
+Weather report:clouds storms shower thunder sunny breeze`].map(s=>s.trim().split('\n').map(row=>{let [name,w]=row.split(':');return {name,words:w.toUpperCase().split(' ')}}))
+function makeBoard(level,key){
+let n=level+5,pack=packs[level],p=pack[(key*13)%pack.length],seed=key>>>0
+function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+let all=Array.from({length:n*n},(_,i)=>i),adj=all.map(a=>all.filter(b=>Math.max(Math.abs(a%n-b%n),Math.abs(Math.floor(a/n)-Math.floor(b/n)))===1))
+let route=[],used=new Set(),budget=3000
+function walk(i){
+if(--budget<0)return false
+route.push(i);used.add(i)
+if(route.length===n*n)return true
+let options=adj[i].filter(j=>!used.has(j)).map(j=>[j,adj[j].filter(k=>!used.has(k)).length+rand()*2]).sort((a,b)=>a[1]-b[1])
+for(let [j] of options)if(walk(j))return true
+route.pop();used.delete(i);return false}
+if(!walk(Math.floor(rand()*all.length)))route=all.map(i=>Math.floor(i/n)%2?i+n-1-2*(i%n):i)
+return {...p,n,paths:p.words.map(w=>route.splice(0,w.length))}}
+
+
+
+const $=id=>document.getElementById(id),board=$('board'),modal=$('modal'),colors=['#74e3cd','#ffab98','#bdadff','#ffda80','#9cdaff','#f6a7d6']
+let data={},persist=false
+try{data=JSON.parse(localStorage.wordtide4||'{}')}catch{}
+function save(){try{localStorage.wordtide4=JSON.stringify(data);persist=true}catch{persist=false}}
+const hosted=location.protocol.startsWith('http');let pending=false,online,me,info={},installEvent;
+let mode,state,p,tiles,path=[],drag=false,tap=false,audio,ids,n,offset=0
+const near=(a,b)=>Math.max(Math.abs(a%n-b%n),Math.abs(Math.floor(a/n)-Math.floor(b/n)))===1
+const today=()=>Math.floor(Date.now()/86400000)
+function complete(){return state.found.length===p.words.length}
+function tone(i){if(data.mute)return;try{audio??=new AudioContext();audio.resume();let o=audio.createOscillator(),g=audio.createGain();o.connect(g).connect(audio.destination);o.frequency.value=330*2**(i/12);g.gain.setValueAtTime(.065,audio.currentTime);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.35);o.start();o.stop(audio.currentTime+.36)}catch{}}
+function soundIcon(){$('sound').innerHTML='<svg viewBox="0 0 24 24"><path d="M3 9H7L13 4V20L7 15H3Z '+(data.mute?'M17 10L22 15M22 10L17 15':'M17 8Q21 12 17 16M20 5Q26 12 20 19')+'"/></svg>';$('sound').ariaLabel=data.mute?'Enable sound':'Mute sound'}
+$('sound').onclick=()=>{data.mute=!data.mute;soundIcon();save();tone(3)}
+
+function message(t,active=false){$('msg').textContent=t;$('msg').className='msg'+(active?' active':'')}
+function render(){
+path=[];drag=false;board.innerHTML=ids.map(i=>'<button class="tile"><span></span></button>').join('')+'<svg id="lines"></svg>';tiles=[...board.querySelectorAll('button')];if(mode==="daily")tiles.forEach((t,i)=>{t.firstChild.textContent=p.letters[state.order[i]];t.onclick=e=>{if(!e.detail)pick(i)}})
+$('slots').innerHTML=p.words.map((w,k)=>{let yes=state.found.includes(k);state.paths[k].forEach((i,j)=>{let t=tiles[i];t.firstChild.textContent=w[j];t.disabled=yes;if(yes){t.classList.add('used');t.style.setProperty('--c',colors[k])}t.onclick=e=>{if(!e.detail)pick(i)}})
+return yes?'<div class="slot done" style="background:'+colors[k]+'">'+w+'</div>':'<div class="slot">'+(mode==='expert'?'?':'• '.repeat(w.length).trim())+'</div>'}).join('')
+$('score').textContent=state.found.length+' / '+p.words.length+' words';message(complete()?'Board cleared!':'Swipe or tap to link nearby letters')
+$('hint').textContent=complete()?'Results':(mode==='daily'||mode==='local')?'Rules':'Hint'+(state.hints?' · '+state.hints:'');draw()}
+function draw(){
+tiles.forEach((t,i)=>t.classList.toggle('sel',path.includes(i)))
+let pts=path.map(i=>{let t=tiles[i];return [t.offsetLeft+t.offsetWidth/2,t.offsetTop+t.offsetHeight/2-3]}).join(' ')
+$('lines').innerHTML='<polyline points="'+pts+'" stroke="#ffda85" stroke-linejoin="round" stroke-width="8" fill="none"/>'
+if(path.length)message(word(),true)}
+function word(){return path.map(i=>tiles[i].textContent).join('')}
+function clearPath(msg){path=[];draw();message(msg)}
+function pick(i){if(pending)return;
+if(i<0||tiles[i].disabled)return
+if(path.includes(i)){path=path.slice(0,path.indexOf(i)+1);draw();return}
+if(path.length&&!near(path.at(-1),i))path=[]
+path.push(i);tone(path.length*2);draw()
+if(!drag&&(p.words.includes(word())||path.length>=Math.max(...p.words.filter((w,k)=>!state.found.includes(k)).map(w=>w.length))))check()}
+
+function hit(e){return tiles.indexOf(document.elementFromPoint(e.clientX,e.clientY)?.closest('.tile'))}
+let start,ptr
+board.onpointerdown=e=>{let i=hit(e);if(pending||i<0||tiles[i].disabled||drag)return
+ptr=e.pointerId;board.setPointerCapture(ptr);start=i;tap=true;drag=true
+if(path.at(-1)===i){clearPath('Selection cleared');return}pick(i)}
+board.onpointermove=e=>{if(!drag||ptr!==e.pointerId)return;let i=hit(e);if(i<0||tiles[i].disabled||i===path.at(-1)||!near(path.at(-1),i))return
+let r=tiles[i].getBoundingClientRect();if(Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)>r.width*.48)return
+tap=false;pick(i)}
+board.onpointerup=e=>{if(!drag||ptr!==e.pointerId)return;drag=false
+if(!tap||p.words.includes(word())||path.length>=Math.max(...p.words.filter((w,k)=>!state.found.includes(k)).map(w=>w.length)))check()}
+board.onpointercancel=()=>{drag=false;clearPath('Try again')}
+
+function show(title,body,buttons){modal.close();modal.innerHTML='<h2>'+title+'</h2><p>'+body+'</p>';for(let [name,fn] of buttons){let b=document.createElement('button');b.textContent=name;b.onclick=()=>{modal.close();fn?.()};modal.append(b)}modal.showModal()}
+
+function check(){if(mode==='daily')return submit();
+let w=word(),k=p.words.indexOf(w)
+if(k<0||state.found.includes(k))return clearPath(w+' · Try another path')
+state.moves.push(path.map(i=>state.order[i]));state.found.push(k)
+if(complete()){state.time=Math.max(1,Math.ceil((Date.now()-state.start)/1000))
+if(!['daily','local'].includes(mode)){let t=state.time+30*state.hints;data.wins=(data.wins||0)+1;data[mode+'Best']=Math.min(t,data[mode+'Best']||Infinity)}}
+save();render();message(w+' ✓',true);tone(9);setTimeout(()=>tone(14),100)
+state.paths[k].forEach((i,j)=>tiles[i].animate?.([{transform:'scale(.85)'},{transform:'scale(1.07)'},{transform:'scale(1)'}],{duration:320,delay:j*45}))
+if(complete())finish()}
+function init(level,key){
+let b=makeBoard(level,key)
+return {key,level,paths:b.paths,order:Array.from({length:b.n*b.n},(_,i)=>i),found:[],moves:[],hints:0,start:Date.now()}}
+function load(m,next=false){if(pending)return;
+mode=m
+if(!['daily','local'].includes(m)&&(!data[m]||next)){
+let level=+(m==='expert'),len=packs[level].length
+let key=Math.floor(Math.random()*10000000)
+if(data[m]?.key%len===key%len)key++
+data[m]=init(level,key)}
+state=m==="daily"?online:data[m];p=m==="daily"?online.p:makeBoard(state.level,state.key);n=p.n;ids=state.order.map((_,i)=>i)
+board.style.gridTemplateColumns='repeat('+n+',1fr)'
+for(let k of ['daily','hard','expert'])$(k).className=(k===m||k==='daily'&&m==='local')?'on':''
+$('label').textContent=((m==='daily'||m==='local')?(state.online?'WORLD DAILY':'OFFLINE DAILY'):m.toUpperCase())+'  ·  '+n+' × '+n
+$('theme').textContent=p.name
+save();render();tick()}
+function fmt(t){return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+function tick(){if(state)$('clock').textContent=fmt(state.time||Math.max(0,Math.floor((Date.now()-state.start)/1000)))}
+setInterval(tick,500)
+$('rotate').onclick=()=>{let turn=i=>i%n*n+n-1-Math.floor(i/n)
+if(pending)return;state.paths=state.paths.map(a=>a.map(turn));let prev=state.order.slice()
+prev.forEach((v,i)=>state.order[turn(i)]=v);save();render();tone(1)}
+$('hint').onclick=()=>{if(complete())return finish()
+if(mode==='daily'||mode==='local')return help()
+let k=p.words.findIndex((w,k)=>!state.found.includes(k)),a=state.paths[k]
+let count=Math.min(a.length,path.length&&path.every((i,j)=>i===a[j])?path.length+1:2)
+state.hints++;save();path=a.slice(0,count);draw();tone(6);$('hint').textContent='Hint · '+state.hints;if(count===a.length)check();else message(word()+'…  Keep tapping')}
+function help(){show('How to play','Find words matching the title. Swipe or tap touching letters, including diagonals. Tap the last letter to clear. Correct words lock into their assigned places.<br><br>Hard shows lengths as dots. Expert hides lengths. Each hint adds 30 seconds to your practice result.<br><br>Daily has five 5-letter words and no hints. The timer keeps running when you leave.',['Play'].map(x=>[x]))}
+$('help').onclick=help
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+async function api(route,body={}){
+if(!hosted)throw Error('Open the hosted game to use online features.')
+let r=await fetch('/api/'+route,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(9000)})
+let v=await r.json();if(!r.ok)throw Error(v.error||'Try again later.');return v}
+function problem(e,retry){show('Couldn’t connect',esc(e.message)+'<br>Practice remains available.',[['Close'],['Try again',retry]])}
+function setProfile(r){
+info={countries:r.countries,day:r.day};me=r.profile
+$('profile').textContent=me?me.name+' · '+me.streak+'d':'My profile'
+document.body.dataset.skin=me&&me.pearls>=skins[data.skin]?data.skin:'Midnight'
+if(r.earned)message('Day '+me.streak+'  ·  +'+r.earned+' pearls')}
+const skins={Midnight:0,Lagoon:1,Aurora:6,Sunset:21}
+function regionSelect(id,value='',empty='Worldwide'){
+let names=new Intl.DisplayNames(['en'],{type:'region'})
+return '<select aria-label="Country or region" id="'+id+'"><option value="">'+empty+'</option>'+info.countries.map(c=>[c,names.of(c)]).sort((a,b)=>a[1].localeCompare(b[1])).map(([c,n])=>'<option value="'+c+'" '+(c===value?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select>'}
+function auth(create=true,err=''){
+show(create?'Join Wordtide':'Welcome back',create?'Your username and optional country appear on scoreboards. Both are fixed for this account.<label for="username">Public username</label><input id="username" autocomplete="username" maxlength="18" placeholder="3–18 letters, digits or _"><label for="region">Country or region</label>'+regionSelect('region','','Keep private'):'<label for="code">Private sign-in code</label><input id="code" type="password" autocomplete="current-password" placeholder="Paste your saved code">',[['Cancel'],[create?'I have a code':'Create account',()=>auth(!create)],[create?'Create account':'Sign in',async()=>{
+let b=create?{name:$('username').value.trim(),region:$('region').value}:{code:$('code').value.trim()}
+try{let r=await api(create?'register':'login',b);setProfile(r)
+if(r.code){show('Save your code','This is the only key to your account. Store it privately before closing. Anyone with this code can sign in. There is no email reset.<textarea id="key" aria-label="Private sign-in code" readonly>'+r.code+'</textarea>',[['I saved it',profile]])
+$('key').onclick=()=> $('key').select()
+let copy=document.createElement('button');copy.textContent='Copy private code';copy.onclick=async()=>{try{await navigator.clipboard.writeText(r.code);copy.textContent='Copied'}catch{$('key').select()}};modal.insertBefore(copy,modal.lastChild);modal.addEventListener('close',()=>{let k=key;if(k){k.value='';k.textContent=''}copy.onclick=null},{once:true})}
+else profile()}catch(e){auth(create,e.message)}}]])
+if(err){let d=document.createElement('div');d.className='warning';d.textContent=err;modal.prepend(d)}}
+const grid=items=>'<div class="grid">'+items.map(([v,t])=>'<div><b>'+v+'</b>'+t+'</div>').join('')+'</div>'
+function practiceStats(){return grid([[data.wins||0,'Cleared'],[data.hardBest?fmt(data.hardBest):'—','Hard best'],[data.expertBest?fmt(data.expertBest):'—','Expert best']])}
+async function profile(){
+if(!hosted)return show('Practice stats',practiceStats()+'Accounts, streaks and tournaments are available in the hosted game.',[['Back']])
+try{setProfile(await api('me'))}catch(e){return problem(e,profile)}
+if(!me)return show('Your profile',practiceStats()+'Create an account for daily streaks, rewards and weekly tournaments.',[['Back'],['Sign in',()=>auth(false)],['Create account',()=>auth()]])
+let m=me
+show(m.name,'<span class="tag">'+(m.region||'Worldwide')+' · '+m.pearls+' pearls</span>'+grid([[m.streak,'Day streak'],[m.best,'Best streak'],[m.wins,'Daily wins'],[m.high,'Best score'],[m.fastest?fmt(m.fastest):'—','Fastest'],[m.total,'Total pts']])+'<b>Achievements</b>'+[[m.wins,'First tide','Finish a daily'],[m.clean,'Clear water','No wrong words'],[m.best>=7,'Seven suns','7-day login streak'],[m.fastest&&m.fastest<=60,'Speedster','Finish within 60s'],[m.wins>=30,'Navigator','30 daily wins']].map(([yes,t,d])=>'<div class="badge '+(yes?'':'locked')+'"><b>'+(yes?'★':'☆')+'</b>'+t+' · '+d+'</div>').join('')+'<div class="sub">Practice on this device</div>'+practiceStats(),[['Back'],['Sign out',()=>show('Sign out?','You’ll need your saved code to return.',[['Cancel'],['Sign out',async()=>{try{await api('logout');online=null;if(mode==='daily')load('hard');setProfile({countries:info.countries})}catch(e){problem(e,profile)}}]])],['Pearl rewards',rewards]])}
+function rewards(){
+show('Pearl rewards','<span class="tag">'+me.pearls+' pearls · Day '+me.streak+'</span><br>Open the game while signed in each UTC day. Earn 1 pearl on day one, 2 on day two and up to 7 per day. Unlocks are permanent.'+Object.entries(skins).map(([n,c])=>'<button class="plain" data-theme="'+n+'" '+(me.pearls<c?'disabled':'')+'>'+n+' · '+(me.pearls<c?c+' pearls':document.body.dataset.skin===n?'Selected':'Use theme')+'</button>').join(''),[['Back',profile]])
+modal.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{data.skin=b.dataset.theme;document.body.dataset.skin=data.skin;save();rewards()})}
+function offline(){
+let day=today()
+if(data.local?.day!==day)data.local={...init(0,day),day}
+load('local');if(complete())finish()}
+async function daily(){
+if(!hosted)return offline()
+try{setProfile(await api('me'))}catch{return show('Offline','Practice scores stay on this device.',[['Close'],['Offline daily',offline]])}
+if(!me)return show('Daily challenge','Sign in to compete worldwide. You can also play a separate practice board.',[['Close'],['Practice',offline],['Sign in',()=>auth(false)],['Create account',()=>auth()]])
+show('World daily','5 words · 5 letters each · No hints<br><br>One round per account per UTC day. Every second costs 5 of your 10,000 points, including breaks. Today’s result also counts toward the Monday–Sunday tournament.<br><br>Trace or tap five letters to submit.',[['Cancel'],['Start or resume',startDaily]])}
+function sync(r){
+let solved=r.solved,order=online?.day===r.day?online.order:Array.from({length:25},(_,i)=>i)
+let words=Array(5).fill('.....'),paths=Array.from({length:5},()=>[])
+solved.forEach(({word,cells},i)=>{words[i]=word;paths[i]=cells.map(v=>order.indexOf(v))})
+online={day:r.day,order,paths,found:solved.map((_,i)=>i),online:true,start:Date.now()-r.elapsed,time:r.time,points:r.points,p:{name:r.name,letters:r.letters,n:5,words}}
+load('daily');if(r.wrong)message('Try another word');else if(complete())finish();else if(solved.length){tone(12);message(solved.at(-1).word+' ✓',true)}}
+async function startDaily(){if(pending)return;pending=true;try{let r=await api('start');pending=false;sync(r)}catch(e){pending=false;problem(e,daily)}}
+async function submit(){
+if(pending)return
+if(path.length!==5)return clearPath('Link exactly five letters')
+let round=state,b={day:state.day,seq:state.found.length,path:path.map(i=>state.order[i])}
+pending=true;clearPath('Checking…')
+try{let r=await api('move',b);pending=false;if(state===round)sync(r)}
+catch(e){pending=false;message(e.message);if(e.message.includes('expired'))daily()}}
+function finish(){
+tick()
+let dailyRound=['daily','local'].includes(mode)
+let t=state.time+30*(state.hints||0)
+let text=dailyRound?(mode==='daily'?'World daily':'Offline daily')+' · '+fmt(t)+'<br><b>'+(state.points||Math.max(1,10000-5*t))+' points</b>':fmt(state.time)+' + '+state.hints+' hints × 30s<br>Final time '+fmt(t)+' · Best '+fmt(data[mode+'Best'])
+show('Tide cleared!',text,[['View board'],['Share result',share],mode==='daily'?['Tournament',()=>ranks('week')]:mode==='local'?['Play Expert',()=>load('expert')]:['Next puzzle',()=>load(mode,true)]])}
+const dateOf=d=>new Date(d*86400000).toISOString().slice(0,10)
+async function ranks(period='today',region=''){
+if(!hosted)return show('World rankings','The downloadable edition supports offline practice. World and country rankings require the hosted version.',[['Back'],['Practice stats',profile]])
+try{let r=await api('ranks',{period,region});info.countries=r.countries
+let weekly=period!=='today'
+show('World rankings','<div class="split">'+[['today','Today'],['week','This week'],['previous','Last week']].map(([v,t])=>'<button class="'+(period===v?'chosen':'')+'" data-period="'+v+'">'+t+'</button>').join('')+'</div><div class="sub">'+dateOf(r.start)+(weekly?' to '+dateOf(r.start+6):'')+' UTC</div>'+regionSelect('filter',region)+(weekly?'<div class="sub">Tournament · Sum of daily scores</div>':'')+(r.rows.length?'<table><tr><th>#</th><th>Player</th><th>Pts</th></tr>'+r.rows.map(x=>'<tr class="'+(x.me?'me':'')+'"><td>'+(x.pos===1?'🏆':x.pos)+'</td><td>'+esc(x.name)+' '+x.region+(weekly?'<br><span class="sub">'+x.games+' rounds</span>':'')+'</td><td>'+x.points+'</td></tr>').join('')+'</table>':'<br>No finishes yet.'),[['Back'],['Play Daily',daily]])
+$('filter').onchange=e=>ranks(period,e.target.value);modal.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>ranks(b.dataset.period,region))}
+catch(e){problem(e,()=>ranks(period,region))}}
+async function share(){
+let text='Wordtide · '+(mode==='daily'?'World daily '+dateOf(state.day):mode==='local'?'Practice daily':mode.toUpperCase()+' · '+p.name)
+if(complete())text+='\n'+(state.points?state.points+' pts · ':'')+fmt(state.time+(state.hints||0)*30)+' · '+p.words.length+'/'+p.words.length+' words'
+text+='\nCan you beat me?'
+let url=hosted?location.origin+'/' + (mode==='daily'?'?daily='+state.day:mode==='local'?'?practice='+state.day:'?mode='+mode+'&board='+state.key):''
+if(navigator.share)try{await navigator.share({title:'Wordtide',text,...(url?{url}:{})});return}catch(e){if(e.name==='AbortError')return}
+show('Share challenge','<textarea id="result" readonly></textarea>',[['Done']]);$('result').value=text+'\n'+url;$('result').select()
+try{await navigator.clipboard.writeText($('result').value);modal.querySelector('h2').textContent='Result copied'}catch{}}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e})
+$('install').onclick=async()=>{
+if(installEvent){await installEvent.prompt();installEvent=null;return}
+show('Install Wordtide',hosted?'On iPhone, open in Safari, tap Share and choose Add to Home Screen.<br><br>On Android, use the Chrome menu and select Install app or Add to Home screen.<br><br>Practice works offline after the first successful load. Rankings require a connection.':'Open the hosted HTTPS game to install it on your home screen.',[['Got it']])}
+if(hosted&&'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})
+$('daily').onclick=daily;$('hard').onclick=()=>load('hard');$('expert').onclick=()=>load('expert');$('ranks').onclick=()=>ranks()
+$('profile').onclick=profile;$('share').onclick=share
+window.onresize=draw;soundIcon();load('hard')
+async function boot(){
+if(hosted)try{setProfile(await api('me'))}catch{}
+let q=new URLSearchParams(location.search),m=q.get('mode'),k=Number(q.get('board'))
+if(q.has('daily')){if(+q.get('daily')!==(info.day??today()))show('Challenge ended','That daily puzzle has closed.',[['Back'],['Today’s challenge',daily]]);else daily()}
+else if(q.has('practice'))offline()
+else if(['hard','expert'].includes(m)&&Number.isInteger(k)&&k>=0&&k<10000000)show('Challenge received','Play this '+m+' board? This replaces your current '+m+' practice round.',[['Cancel'],['Play',()=>{data[m]=init(+(m==='expert'),k);load(m)}]])
+if(hosted&&location.search)history.replaceState(null,'','/')}
+boot()
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&hosted&&me&&today()!==info.day)api('me').then(setProfile).catch(()=>{})})
+
+
+
+</script></body></html>
